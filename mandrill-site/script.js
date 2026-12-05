@@ -1,5 +1,35 @@
-const menuButton=document.querySelector('.menu-toggle');const nav=document.querySelector('#main-nav');menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
-// The YouTube player uses YouTube's embed search/list functionality. For guaranteed
-// single-video playback, replace each data-query with a verified YouTube video ID
-// and use https://www.youtube-nocookie.com/embed/VIDEO_ID instead.
-document.querySelectorAll('.video-choice').forEach(button=>{button.addEventListener('click',()=>{document.querySelectorAll('.video-choice').forEach(b=>b.classList.remove('active'));button.classList.add('active');const query=button.dataset.query;const title=button.dataset.title;const frame=document.createElement('iframe');frame.title='YouTube: '+title;frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;frame.loading='lazy';frame.src='https://www.youtube.com/embed?listType=search&list='+encodeURIComponent(query);document.querySelector('#video-player').replaceWith(frame);frame.id='video-player';document.querySelector('#now-playing-title').textContent=title;});});
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.querySelector('#main-nav');
+
+function closeMenu() {
+  nav.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+}
+
+menuButton.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(open));
+});
+
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+
+const gallery = document.querySelector('#video-gallery');
+const videoControls = document.querySelector('.video-controls');
+const cards = gallery.querySelectorAll('.video-card');
+
+if (cards.length > 1) {
+  videoControls.hidden = false;
+  videoControls.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      const cardStep = cards[1].offsetLeft - cards[0].offsetLeft;
+      gallery.scrollBy({ left: Number(button.dataset.videoDirection) * cardStep });
+    });
+  });
+}
