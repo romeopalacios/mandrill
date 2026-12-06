@@ -33,3 +33,28 @@ if (cards.length > 1) {
     });
   });
 }
+
+const bookingForm = document.querySelector('#booking-form');
+const bookingStatus = document.querySelector('#booking-status');
+
+bookingForm.addEventListener('submit', event => {
+  event.preventDefault();
+
+  const fields = new FormData(bookingForm);
+  const body = [
+    'Hello, I would like to inquire about booking Mandrill.',
+    '',
+    'Name: ' + fields.get('name'),
+    'Email: ' + fields.get('email'),
+    'Proposed date: ' + (fields.get('date') || 'To be determined'),
+    'Event location: ' + fields.get('location'),
+    '',
+    'Event details:',
+    fields.get('details'),
+  ].join('\r\n');
+
+  bookingStatus.textContent = 'Review and send the draft in your email app. If it does not open, email agents@bookingentertainment.com.';
+  window.location.href = 'mailto:agents@bookingentertainment.com?subject=Mandrill%20booking%20inquiry&body=' + encodeURIComponent(body);
+});
+
+bookingForm.hidden = false;
