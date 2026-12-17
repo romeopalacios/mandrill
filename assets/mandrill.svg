@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 252 108" role="img" aria-label="Mandrill">
+  <defs>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#ff9946"/>
+      <stop offset=".52" stop-color="#ffcc70"/>
+      <stop offset="1" stop-color="#f59a42"/>
+    </linearGradient>
+    <g id="script" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 52V12C23 -2 2 -3 2 24C2 55 14 63 38 63H149Q163 63 169 58
+        M23 14C23 1 40 -4 40 10V52 M40 14C40 1 57 -4 57 10V45Q57 59 69 44
+        M87 29C84 17 68 23 68 40C68 58 87 55 87 33V24V45Q87 59 99 44
+        M99 24V52V35C99 21 116 17 116 30V45Q116 59 128 44
+        M147 29C144 17 127 23 127 40C127 58 147 55 147 33V9V45Q147 58 158 44L162 23L174 25L170 44Q169 59 185 44
+        M185 24V45Q185 59 198 44V6V45Q198 59 211 44V5V45Q211 58 222 45
+        M185 10V11"/>
+    </g>
+  </defs>
+  <g transform="matrix(1 -.155 -.285 .96 24 36)">
+    <use href="#script" stroke="#802d19" stroke-width="14" y="3"/>
+    <use href="#script" stroke="#c25924" stroke-width="12"/>
+    <use href="#script" stroke="url(#amber)" stroke-width="8"/>
+  </g>
+</svg>

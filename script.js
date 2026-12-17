@@ -27,47 +27,6 @@ function highlight() {
 addEventListener('scroll', highlight, { passive: true });
 highlight();
 
-const scene = document.querySelector('.scene img');
-const feature = document.querySelector('#feature');
-const controls = document.querySelector('.controls');
-const slides = [
-  [0, scene.alt, 'Brooklyn, NY  •  Est. 1968', 'Mandrill', 'Explore the history', '#history'],
-  [4, 'Neftali in profile', 'The 1976 photo shoot', 'Santiago', 'Meet the band', '#santiago'],
-  [8, 'Neftali at the drums', 'Behind the drums  •  1978', 'Neftali', 'Read his story', '#neftali']
-];
-let index = 0;
-controls.querySelectorAll('button').forEach((button, direction) => {
-  button.onclick = () => {
-    index = (index + (direction ? 1 : -1) + slides.length) % slides.length;
-    const [file, alt, kicker, title, action, hash] = slides[index];
-    scene.src = 'assets/archive/' + file + '.jpg';
-    scene.alt = alt;
-    feature.querySelector('small').textContent = kicker;
-    feature.querySelector('h1').textContent = title;
-    feature.querySelector('a').firstChild.textContent = action + ' ';
-    feature.querySelector('a').href = hash;
-    controls.querySelector('b').textContent = '0' + (index + 1);
-    controls.style.setProperty('--progress', (index + 1) * 100 / slides.length + '%');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      scene.animate([{opacity: .25}, {opacity: 1}], 550);
-      feature.animate([{opacity: 0, transform:'translateY(12px)'}, {opacity: 1, transform:'none'}], 400);
-    }
-  };
-});
-
-const dialog = document.querySelector('dialog');
-const preview = dialog.querySelector('img');
-document.querySelectorAll('.photo').forEach(link => {
-  link.onclick = event => {
-    event.preventDefault();
-    preview.src = link.href;
-    preview.alt = link.querySelector('img')?.alt || 'Neftali’s Street artwork';
-    dialog.showModal();
-  };
-});
-dialog.onclick = event => {
-  if (event.target !== preview) dialog.close();
-};
 const bookingForm = document.querySelector('#booking-form');
 const bookingStatus = document.querySelector('#booking-status');
 
