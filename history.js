@@ -23,7 +23,7 @@ function showImage(index) {
   preload.src = gallery[(current + 1) % gallery.length].href;
 }
 
-for (const group of document.querySelectorAll('.member-strip, .posters, .prints')) {
+for (const group of document.querySelectorAll('.posters, .prints')) {
   const links = group.querySelectorAll('a');
   links.forEach((link, index) => {
     link.onclick = event => {
@@ -59,15 +59,3 @@ full.addEventListener('touchend', event => {
   event.preventDefault();
   showImage(current + (dx < 0 ? 1 : -1));
 }, {passive:false});
-
-const links = document.querySelectorAll('nav a');
-function markSection() {
-  const active = [...links].reverse().find(link =>
-    document.querySelector(link.hash).getBoundingClientRect().top <= innerHeight * .4);
-  for (const link of links) {
-    if (link === active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
-}
-addEventListener('scroll', markSection, {passive:true});
-markSection();

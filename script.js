@@ -1,5 +1,6 @@
 const menu = document.querySelector('#menu');
 const nav = document.querySelector('nav');
+matchMedia('(max-width: 1100px)').addEventListener('change', () => setMenu(false));
 function setMenu(open) {
   nav.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));

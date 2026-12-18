@@ -133,8 +133,13 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:800px){
 .prints,#art .prints{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(min-width:1101px) and (max-width:1200px){
-body:not(.archive) nav{margin-inline:1vw}
+@media(min-width:1101px){
+  #nav{--link-gap:clamp(14px,3vw - 19px,40px);justify-content:center;gap:var(--link-gap);white-space:nowrap;font-size:clamp(13px,1.1vw,17px)}
+  #nav a{position:relative;font-weight:600;padding-block:10px}
+  #nav a + a::before{
+    content:"";position:absolute;top:50%;left:calc(var(--link-gap) / -2);
+    height:1em;border-left:1px solid #edac5080;transform:translateY(-50%);pointer-events:none
+  }
 }
 @media(max-width:390px){
 .archive nav{gap:8px;font-size:11px}
@@ -253,17 +258,16 @@ footer{padding:20px 6% calc(20px + env(safe-area-inset-bottom))}
 .scene img{object-position:center top}
 }
 
-.portraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 4vw;margin-top:40px}
-.portraits h3{font-size:clamp(24px,2.3vw,36px);font-weight:400}
-.member-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding:5px 0 12px;scrollbar-color:var(--gold) var(--ink)}
-.member-strip a{flex:0 0 42%;scroll-snap-align:start}
-.member-strip a:focus-visible{outline-offset:-3px}
+.portraits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px 2vw;margin-top:40px}
+.portraits a{font:clamp(19px,1.6vw,28px)/1.3 "Young Serif",serif}
+.portraits img{margin-bottom:12px}
+.portraits a:is(:hover,:focus-visible){color:var(--gold);text-decoration:underline}
 .archive dialog>a{display:block;touch-action:pan-y pinch-zoom}
 .archive dialog div:has(button[hidden]){justify-content:center}
 .touch-label{display:none}
-@media(max-width:760px){
-.portraits{grid-template-columns:minmax(0,1fr);gap:28px}
-.member-strip a{flex-basis:min(62%,235px)}
+@media(max-width:600px){
+.portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+.archive nav{flex:1;min-width:0;justify-content:space-evenly}
 }
 @media(max-width:1100px),(pointer:coarse){
 .link-arrow{display:none}
